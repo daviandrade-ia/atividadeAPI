@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digimon API</title>
+    <style>
+        *{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        body{
+            background-color: black;
+            color: rgb(0, 255, 0);
+        }
+        #imagem{
+            border-radius: 6px;
+            box-shadow: 0px 6px 10px rgb(0, 255, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Digimons</h1>
+        <form class="informacoes">
+            <div>
+                <label for="id">Digite o ID</label>
+                <input type="text" id="id" placeholder="EX: 34">
+            </div>
+            <div>
+                <label for="nome">Nome</label>
+                <input type="text" id="nome">
+            </div>
+            <div id="resultado"></div>
+            <img id="imagem" src="" alt="Imagem do Digimon">
+            <div id="botoes">
+                <button type="submit" id="pesquisar">Buscar</button>
+                <button type="buttom" id="limpar">Limpar</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        const pesquisar = document.getElementById("pesquisar");
+        const limpar = document.getElementById("limpar");
+        const resultado = document.getElementById("resultado");
+        const imagem = document.getElementById("imagem");
+
+        pesquisar.addEventListener("click", event => {
+            event.preventDefault();
+            const inputID = document.getElementById("id");
+            const valorID = inputID.value.trim();
+            if (valorID === "") {
+                alert("Por favor, insira um ID válido.");
+                return;
+            }
+            const url = `https://digi-api.com/api/v1/digimon/${valorID}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("nome").value = data.name;
+
+                    resultado.innerHTML = `
+                <p>Nome: ${data.name}</p>
+                <p>ID: ${data.id}</p>
+            `;
+                    imagem.src = data.images[0].href;
+                })
+                .catch(erro => {
+                    console.error("Erro ao buscar o Digimon", erro);
+                    alert("Erro ao buscar o Digimon!");
+                });
+        });
+    </script>
+</body>
+
+</html>
